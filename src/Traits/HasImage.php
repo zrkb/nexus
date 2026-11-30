@@ -27,7 +27,13 @@ trait HasImage
         });
     }
 
-    public function attachImageIfExists(Request $request = null)
+    /**
+     * Attach the request's "image" upload to the model, if one was sent.
+     *
+     * @param  \Illuminate\Http\Request|null  $request  Defaults to the current request.
+     * @return void
+     */
+    public function attachImageIfExists(?Request $request = null)
     {
         $request = $request ?? request();
 
@@ -36,7 +42,13 @@ trait HasImage
         }
     }
 
-    public function syncImageIfExists(Request $request = null)
+    /**
+     * Delete the current image when "remove" is sent, then attach a new "image" upload if present.
+     *
+     * @param  \Illuminate\Http\Request|null  $request  Defaults to the current request.
+     * @return void
+     */
+    public function syncImageIfExists(?Request $request = null)
     {
         $request = $request ?? request();
 

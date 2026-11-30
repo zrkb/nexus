@@ -14,9 +14,10 @@ trait HasSegments
 	 * Return a segmented query.
 	 * 
 	 * @param \Illuminate\Database\Eloquent\Builder $query
-	 * @param \Illuminate\Http\Request $request
+	 * @param \Illuminate\Http\Request|null $request Defaults to the current request.
+	 * @return \Illuminate\Database\Eloquent\Builder
 	 */
-	public function scopeSegmentBy(Builder $query, Request $request = null)
+	public function scopeSegmentBy(Builder $query, ?Request $request = null)
 	{
 		$request = $request ?? request();
 		$segmentKey = $request->get('segment');
