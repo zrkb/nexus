@@ -1,5 +1,25 @@
+const fs = require('fs');
 const mix = require('laravel-mix');
 const path = require('path');
+
+/**
+ * Consumers publish public/ to public/vendor/nexus and resolve assets with
+ * mix('/assets/...', 'vendor/nexus'), which reads public/mix-manifest.json.
+ * Mix writes the root manifest (public path './'), so mirror its /public/*
+ * entries there with the prefix stripped to keep the ?id= hashes current.
+ */
+function syncPublishedManifest() {
+    const manifest = JSON.parse(fs.readFileSync(path.resolve('mix-manifest.json'), 'utf8'));
+    const published = {};
+
+    for (const [key, value] of Object.entries(manifest)) {
+        if (key.startsWith('/public/')) {
+            published[key.slice('/public'.length)] = value.slice('/public'.length);
+        }
+    }
+
+    fs.writeFileSync(path.resolve('public/mix-manifest.json'), JSON.stringify(published, null, 4) + '\n');
+}
 
 /*
  |--------------------------------------------------------------------------
@@ -37,4 +57,5 @@ mix
 
     // .setPublicPath('public') // Reset the public path before versioning
     .version()
+    .then(syncPublishedManifest)
 ;
