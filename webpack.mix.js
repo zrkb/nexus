@@ -28,7 +28,10 @@ mix
 
     // App
     .js('resources/assets/js/app.js', 'public/assets/js')
-    .sass('resources/assets/scss/app.scss', 'public/assets/css')
+    // charset: false keeps Sass from emitting a BOM that postcss >= 8.5.x preserves mid-file
+    .sass('resources/assets/scss/app.scss', 'public/assets/css', {
+        sassOptions: { precision: 8, outputStyle: 'expanded', charset: false },
+    })
     // .sass('resources/assets/scss/mango.scss', 'public/assets/css')
     // .sass('resources/assets/scss/berry.scss', 'public/assets/css')
 
