@@ -3,7 +3,7 @@
 namespace Nexus\Http\Controllers\Auth;
 
 use Nexus\Models\Admin;
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;

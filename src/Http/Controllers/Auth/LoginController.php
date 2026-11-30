@@ -3,7 +3,7 @@
 namespace Nexus\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Nexus\Http\Middleware\RedirectAdminIfAuthenticated;
