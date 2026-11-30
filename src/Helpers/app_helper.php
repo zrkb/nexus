@@ -67,7 +67,14 @@ if (! function_exists('cached')) {
 }
 
 if (! function_exists('truncate')) {
-    function truncate($number, int $precision = null)
+    /**
+     * Round a number to the given precision (defaults to the numeric_precision constant).
+     *
+     * @param  int|float|string  $number
+     * @param  int|null  $precision
+     * @return float
+     */
+    function truncate($number, ?int $precision = null)
     {
         return round($number, $precision ?? cons('numeric_precision', 2));
     }

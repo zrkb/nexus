@@ -22,7 +22,16 @@ if (! function_exists('parse_amount')) {
 }
 
 if (! function_exists('add_thousands_separator')) {
-    function add_thousands_separator($string, int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') {
+    /**
+     * Format a number with decimal and thousands separators.
+     *
+     * @param  int|float|string  $string
+     * @param  int|null  $precision  Defaults to the numeric_precision constant.
+     * @param  string  $decimalPoint
+     * @param  string  $thousandsSeparator
+     * @return string
+     */
+    function add_thousands_separator($string, ?int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') {
         $number = (float) $string;
         $number = number_format($number, $precision ?? cons('numeric_precision', 2), $decimalPoint, $thousandsSeparator);
 
@@ -48,13 +57,33 @@ if (! function_exists('remove_thousands_separator')) {
 }
 
 if (! function_exists('format_amount')) {
-    function format_amount($amount, $prefix = 'Gs. ', int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') : string {
+    /**
+     * Format an amount as money with a currency prefix (alias of money()).
+     *
+     * @param  int|float|string  $amount
+     * @param  string  $prefix
+     * @param  int|null  $precision  Defaults to the numeric_precision constant.
+     * @param  string  $decimalPoint
+     * @param  string  $thousandsSeparator
+     * @return string
+     */
+    function format_amount($amount, $prefix = 'Gs. ', ?int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') : string {
         return money($amount, $prefix, $precision, $decimalPoint, $thousandsSeparator);
     }
 }
 
 if (! function_exists('money')) {
-    function money($amount, $prefix = 'Gs. ', int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') : string {
+    /**
+     * Format an amount with a currency prefix and thousands separators.
+     *
+     * @param  int|float|string  $amount
+     * @param  string  $prefix
+     * @param  int|null  $precision  Defaults to the numeric_precision constant.
+     * @param  string  $decimalPoint
+     * @param  string  $thousandsSeparator
+     * @return string
+     */
+    function money($amount, $prefix = 'Gs. ', ?int $precision = null, $decimalPoint = ',', $thousandsSeparator = '.') : string {
         return $prefix . add_thousands_separator($amount, $precision, $decimalPoint, $thousandsSeparator);
     }
 }
