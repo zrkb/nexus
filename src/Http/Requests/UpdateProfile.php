@@ -15,7 +15,7 @@ class UpdateProfile extends NexusFormRequest
     public function persist()
     {
         return DB::transaction(function () {
-            $item = $this->model();
+            $item = $this->boundModel();
 
             return $item->update(
                 $this->only(
