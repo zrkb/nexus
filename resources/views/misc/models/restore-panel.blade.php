@@ -2,7 +2,7 @@
     <div class="card border border-warning my-4">
         <div class="card-body d-flex justify-content-between">
             <div class="bx-wrapper">
-                <i class="bx bx-info-circle text-warning mr-2"></i>
+                <i class="bx bx-info-circle text-warning me-2"></i>
                 Este registro se encuentra <strong>Inactivo</strong>. Para recuperarlo por favor presione el botón Restaurar.
             </div>
 

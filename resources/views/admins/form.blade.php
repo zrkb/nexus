@@ -25,13 +25,11 @@
         {{ form()->label('password', 'Password', ['class' => 'control-label']) }}
 
         <div class="input-group input-group-merge input-group-password">
-            {{ form()->password('password', ['class' => 'form-control form-control-appended', 'placeholder' => (isset($admin) ? 'Dejar en blanco si no desea cambiarlo.' : null), (isset($admin) ? null : 'required'), 'data-toggle' => 'password']) }}
-            <div class="input-group-append">
-                <div class="input-group-text bg-transparent">
-                    <a href="javascript:;" tabindex="-1">
-                        <i class='bx bxs-hide text-muted'></i>
-                    </a>
-                </div>
+            {{ form()->password('password', ['class' => 'form-control', 'placeholder' => (isset($admin) ? 'Dejar en blanco si no desea cambiarlo.' : null), (isset($admin) ? null : 'required'), 'data-toggle' => 'password']) }}
+            <div class="input-group-text bg-transparent">
+                <a href="javascript:;" tabindex="-1">
+                    <i class='bx bxs-hide text-muted'></i>
+                </a>
             </div>
         </div>
 

@@ -1,5 +1,5 @@
 @if ($model->trashed())
-	<span class="badge badge-soft-danger">Inactivo</span>
+	<span class="badge text-bg-danger-subtle">Inactivo</span>
 @else
-	<span class="badge badge-soft-success">Activo</span>
+	<span class="badge text-bg-success-subtle">Activo</span>
 @endif

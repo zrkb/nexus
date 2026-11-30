@@ -19,10 +19,8 @@
 
 	<!-- Fallback -->
 	<div class="fallback">
-		<div class="custom-file">
-			<input type="file" class="custom-file-input" id="image-{{ $uniqid }}">
-			<label class="custom-file-label" for="image-{{ $uniqid }}">Selecciona una imagen</label>
-		</div>
+		<label class="form-label" for="image-{{ $uniqid }}">Selecciona una imagen</label>
+		<input type="file" class="form-control" id="image-{{ $uniqid }}">
 	</div>
 
 	<!-- Preview -->

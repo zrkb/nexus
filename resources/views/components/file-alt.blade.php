@@ -21,31 +21,8 @@
         </div>
     @endisset
 
-    <div class="custom-file">
-        {{ form()->label('file', 'Seleccione un archivo ...', ['class' => 'custom-file-label']) }}
-        {{ form()->file('file', ['class' => 'custom-file-input', 'data-browse' => 'Elegir']) }}
-    </div>
+    {{ form()->label('file', 'Seleccione un archivo', ['class' => 'form-label']) }}
+    {{ form()->file('file', ['class' => 'form-control']) }}
 
     <small class="form-text mt-3"><strong>Nota:</strong> Solo se permiten subir imágenes de hasta 10MB.</small>
 </div>
-
-@push('scripts')
-    <script>
-        class InputFile {
-            constructor() {
-                this.initialize();
-            }
-
-            initialize() {
-                // Input File
-                $('.custom-file input[type="file"]').change(function(event){
-                    let el = $(this);
-                    let filename = event.target.files[0].name;
-                    el.parent().find('.custom-file-label').html(filename);
-                });
-            }
-        }
-
-        jQuery(document).ready(new InputFile);
-    </script>
-@endpush

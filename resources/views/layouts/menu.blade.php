@@ -1,15 +1,14 @@
 <div class="dropdown">
 
     <!-- Toggle -->
-    <a href="#" class="avatar avatar-sm avatar-online dropdown-toggle" role="button" data-toggle="dropdown"
-        aria-haspopup="true" aria-expanded="false">
+    <a href="#" class="avatar avatar-sm avatar-online dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         <div class="avatar avatar-sm">
             <span class="avatar-title rounded-circle">{{ admin()->initials }}</span>
         </div>
     </a>
 
     <!-- Menu -->
-    <div class="dropdown-menu dropdown-menu-right">
+    <div class="dropdown-menu dropdown-menu-end">
         <a class="dropdown-item" href="{{ route('profile.edit') }}">
             {{ admin()->fullname }}
             <span class="text-muted d-block mt-2">{{ admin()->email }}</span>

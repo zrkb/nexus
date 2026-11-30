@@ -1,5 +1,5 @@
 <div class="row align-items-center">
-    <div class="col-auto pr-0">
+    <div class="col-auto pe-0">
         <span class="bx bx-search text-muted"></span>
     </div>
     <div class="col">

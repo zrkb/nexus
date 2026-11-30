@@ -41,13 +41,11 @@
             <div class="form-group">
                 {{ form()->label('password', trans('nexus::register.password-label')) }}
                 <div class="input-group input-group-merge input-group-password">
-                    {{ form()->password('password', ['class' => 'form-control form-control-appended', 'placeholder' => trans('nexus::register.password-placeholder')]) }}
-                    <div class="input-group-append">
-                        <div class="input-group-text bg-transparent">
-                            <a href="javascript:;" tabindex="-1">
-                                <i class='bx bxs-hide text-muted'></i>
-                            </a>
-                        </div>
+                    {{ form()->password('password', ['class' => 'form-control', 'placeholder' => trans('nexus::register.password-placeholder')]) }}
+                    <div class="input-group-text bg-transparent">
+                        <a href="javascript:;" tabindex="-1">
+                            <i class='bx bxs-hide text-muted'></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -57,20 +55,18 @@
             <div class="form-group">
                 {{ form()->label('password_confirmation', trans('nexus::register.password-confirmation-label')) }}
                 <div class="input-group input-group-merge input-group-password">
-                    {{ form()->password('password_confirmation', ['class' => 'form-control form-control-appended', 'placeholder' => trans('nexus::register.password-confirmation-placeholder')]) }}
-                    <div class="input-group-append">
-                        <div class="input-group-text bg-transparent">
-                            <a href="javascript:;" tabindex="-1">
-                                <i class='bx bxs-hide text-muted'></i>
-                            </a>
-                        </div>
+                    {{ form()->password('password_confirmation', ['class' => 'form-control', 'placeholder' => trans('nexus::register.password-confirmation-placeholder')]) }}
+                    <div class="input-group-text bg-transparent">
+                        <a href="javascript:;" tabindex="-1">
+                            <i class='bx bxs-hide text-muted'></i>
+                        </a>
                     </div>
                 </div>
             </div>
             <!-- End Password confirmation -->
 
             <!-- Submit -->
-            <button class="btn btn-block btn-primary mb-3">
+            <button class="btn w-100 btn-primary mb-3">
                 @lang('nexus::register.submit-label')
             </button>
             <!-- End Submit -->

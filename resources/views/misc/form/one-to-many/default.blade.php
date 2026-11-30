@@ -5,7 +5,7 @@
 {{ old("{$slug}") }}
 
 @foreach($resource as $item)
-	<div class="custom-control custom-checkbox mb-3">
+	<div class="form-check mb-3">
 		{{
 			form()->checkbox(
 				"{$slug}[]",
@@ -13,12 +13,12 @@
 				isset($model) && isset($checked) ? $model->{$checked}($item->getKey()) : null,
 				[
 					'id' => "{$slug}_{$item->getKey()}",
-					'class' => 'custom-control-input',
+					'class' => 'form-check-input',
 				]
 			)
 		}}
 
-		<label class="custom-control-label m-0" for="{{ $slug }}_{{ $item->getKey() }}">
+		<label class="form-check-label m-0" for="{{ $slug }}_{{ $item->getKey() }}">
 			{{ $item->getAttribute($title ?? 'name') }}
 		</label>
 	</div>

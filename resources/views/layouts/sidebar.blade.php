@@ -1,16 +1,18 @@
 <!-- NAVIGATION
 ================================================== -->
 
-<nav class="navbar {{ config('nexus.sidebar_color_scheme') }} navbar-vertical fixed-left navbar-expand-md navbar-light" id="sidebar">
+{{-- Wrapper lets the theme's ":has(.navbar-vertical.fixed-start) ~ .main-content" offset the content --}}
+<div>
+<nav class="navbar {{ config('nexus.sidebar_color_scheme') }} navbar-vertical fixed-start navbar-expand-md navbar-light" id="sidebar">
     <div class="container-fluid">
 
       <!-- Toggler -->
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#sidebarCollapse" aria-controls="sidebarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarCollapse" aria-controls="sidebarCollapse" aria-expanded="false" aria-label="Toggle navigation">
         <i class='bx bx-menu'></i>
       </button>
 
       <!-- Brand -->
-      <a class="navbar-brand my-3 text-left" href="{{ route('app') }}">
+      <a class="navbar-brand my-3 text-start" href="{{ route('app') }}">
         <h3 class="text-inherit m-0">
             <i class='bx bxs-cube-alt text-primary'></i>
             {{ config('app.name') }}
@@ -36,3 +38,4 @@
       <!-- / .navbar-collapse -->
     </div>
   </nav>
+</div>

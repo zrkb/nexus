@@ -7,7 +7,7 @@
     @component('nexus::misc/page-title')
         @slot('superactions')
             <a href="{{ resource('edit', $admin->id) }}" class="btn btn-success">
-                <i class="bx bx-pencil mr-2"></i>
+                <i class="bx bx-pencil me-2"></i>
                 Editar
             </a>
 
@@ -29,7 +29,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-header-title">
-                        <i class="bx bx-layer text-primary mr-2"></i>
+                        <i class="bx bx-layer text-primary me-2"></i>
                         Datos del Registro
                     </h4>
                 </div>
@@ -47,7 +47,7 @@
 
                         @modelProperty(['title' => 'Roles'])
                             @foreach ($admin->roles as $role)
-                                <span class="badge badge-light">
+                                <span class="badge text-bg-light">
                                     {{ $role->name }}
                                 </span>
                             @endforeach

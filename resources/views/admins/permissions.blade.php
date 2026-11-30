@@ -14,9 +14,9 @@
 					}
 				@endphp
 
-				<div class="custom-control custom-checkbox mb-3">
-					{{ form()->checkbox('role[]', $role->id, $adminHasRole ?? false(), ['class' => 'custom-control-input', 'id' => "role-{$role->id}"]) }}
-					<label class="custom-control-label m-0" for="role-{{ $role->id }}">
+				<div class="form-check mb-3">
+					{{ form()->checkbox('role[]', $role->id, $adminHasRole ?? false(), ['class' => 'form-check-input', 'id' => "role-{$role->id}"]) }}
+					<label class="form-check-label m-0" for="role-{{ $role->id }}">
 						{{ $role->name }}
 					</label>
 				</div>

@@ -18,7 +18,7 @@
                     'Mes Anterior': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
                     'Este Año': [moment().startOf('year'), moment().endOf('year')],
                 },
-                cancelClass: 'btn-sm btn-white font-weight-normal',
+                cancelClass: 'btn-sm btn-white fw-normal',
                 locale: {
                     format: '{{ $format ?? "YYYY-MM-DD" }}',
                     customRangeLabel: 'Personalizado',

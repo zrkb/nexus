@@ -45,7 +45,7 @@ abstract class Segment
      */
     public function class() : string
     {
-        return $this->isActive() ? 'badge-primary' : '';
+        return $this->isActive() ? 'text-bg-primary' : '';
     }
 
     public function isDefault() : bool

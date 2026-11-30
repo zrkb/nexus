@@ -5,7 +5,7 @@
         <div class="row align-items-center">
 
             @isset($start)
-                <div class="col-auto pr-0">
+                <div class="col-auto pe-0">
                     {{ $start }}
                 </div>
                 <!-- END col -->

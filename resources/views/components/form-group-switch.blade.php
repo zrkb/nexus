@@ -32,12 +32,12 @@
     </div>
     <!-- END col -->
 
-    <div class="col-12 col-md-6 text-right d-flex align-items-center justify-content-end">
+    <div class="col-12 col-md-6 text-end d-flex align-items-center justify-content-end">
         <div class="form-group">
             <!-- Switch -->
-            <div class="custom-control custom-switch d-inline-block">
-                {{ form()->checkbox($field, $value ?? 1, $checked, ['class' => 'custom-control-input', 'id' => $field]) }}
-                <label class="custom-control-label" for="{{ $field }}"></label>
+            <div class="form-check form-switch d-inline-block">
+                {{ form()->checkbox($field, $value ?? 1, $checked, ['class' => 'form-check-input', 'id' => $field]) }}
+                <label class="form-check-label" for="{{ $field }}"></label>
             </div>
         </div>
         <!-- END form-group -->

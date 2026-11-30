@@ -1,12 +1,12 @@
 <div class="dropdown">
 
-    <a href="javascript:;" id="crud-actions-{{ $model->getKey() }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <a href="javascript:;" id="crud-actions-{{ $model->getKey() }}" data-bs-toggle="dropdown" aria-expanded="false">
         <span class="action-item text-body">
             <i class='bx bx-dots-horizontal-rounded'></i>
         </span>
     </a>
 
-    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="crud-actions-{{ $model->getKey() }}">
+    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="crud-actions-{{ $model->getKey() }}">
 
         {{ $top ?? null }}
 

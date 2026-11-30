@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-header">
         <h4 class="card-header-title">
-            <i class="bx bx-info-circle text-primary mr-2"></i>
+            <i class="bx bx-info-circle text-primary me-2"></i>
             Información Adicional
         </h4>
     </div>

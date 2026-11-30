@@ -2,9 +2,9 @@
     $class = $class ?? '';
 @endphp
 
-<div class="custom-control custom-checkbox my-2">
-    {{ form()->checkbox("{$name}", $value, null, ['class' => "custom-control-input {$class}", 'id' => "{$id}"]) }}
-    <label class="custom-control-label m-0" for="{{ $id }}">
+<div class="form-check my-2">
+    {{ form()->checkbox("{$name}", $value, null, ['class' => "form-check-input {$class}", 'id' => "{$id}"]) }}
+    <label class="form-check-label m-0" for="{{ $id }}">
         {{ $slot }}
     </label>
     {{ $extra ?? '' }}

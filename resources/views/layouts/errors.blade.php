@@ -1,9 +1,5 @@
 @if (isset($errors) && $errors->any())
-    <div class="alert alert-danger my-5">
-        <button type="button" class="close px-2" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-
+    <div class="alert alert-danger alert-dismissible fade show my-5" role="alert">
         @if ($errors->count() == 1)
             {{ $errors->first() }}
         @else
@@ -13,5 +9,7 @@
                 @endforeach
             </ul>
         @endif
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 @endif

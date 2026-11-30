@@ -7,7 +7,7 @@
 		@slot('superactions')
 			<a href="{{ resource('create') }}" class="btn btn-primary lift">
 				Añadir
-				<i class="bx bx-plus ml-1"></i>
+				<i class="bx bx-plus ms-1"></i>
 			</a>
 		@endslot
 
@@ -41,7 +41,7 @@
 				<tr>
 					<td class="tid">{{ $admin->id }}</td>
 					<td>
-						<div class="avatar avatar-sm mr-2">
+						<div class="avatar avatar-sm me-2">
 							<span class="avatar-title rounded-circle">
 								{{ $admin->initials }}
 							</span>

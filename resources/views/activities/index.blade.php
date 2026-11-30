@@ -37,7 +37,7 @@
 									<td class="tid">{{ $activity->id }}</td>
 									<td>
 										@if ($activity->causer)
-											<div class="user-avatar mr-2">
+											<div class="user-avatar me-2">
 												<span class="no-image-user" title="{{ $activity->causer->fullname }}">
 													{{ $activity->causer->initials }}
 												</span>
@@ -46,7 +46,7 @@
 												{{ $activity->causer->fullname }}
 											</a>
 										@else
-											<div class="user-avatar mr-2">
+											<div class="user-avatar me-2">
 												<span class="no-image-user" title="System">
 													S
 												</span>

@@ -7,7 +7,7 @@
     @component('nexus::misc/page-title')
         @slot('superactions')
             <a href="{{ resource('edit', $role->id) }}" class="btn btn-success">
-                <i class="bx bx-pencil mr-2"></i>
+                <i class="bx bx-pencil me-2"></i>
                 Editar
             </a>
 
@@ -25,8 +25,8 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-body">
-                    <h3 class="card-title mb-4 pb-4 border-bottom font-weight-normal">
-                        <i class="bx bx-layer text-primary mr-2"></i>
+                    <h3 class="card-title mb-4 pb-4 border-bottom fw-normal">
+                        <i class="bx bx-layer text-primary me-2"></i>
                         Datos del Registro
                     </h3>
 

@@ -5,7 +5,7 @@
         </label>
     @endisset
 
-    <p class="form-control-static form-property-static mt-2 font-weight-normal">
+    <p class="form-control-static form-property-static mt-2 fw-normal">
         {{ $slot }}
     </p>
 </div>

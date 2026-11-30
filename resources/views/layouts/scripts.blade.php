@@ -1,6 +1,5 @@
 {{-- Vendor --}}
 <script src="{{ assets_path() }}/assets/libs/jquery/dist/jquery.min.js"></script>
-<script src="{{ assets_path() }}/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ assets_path() }}/assets/libs/@shopify/draggable/lib/es5/draggable.bundle.legacy.js"></script>
 <script src="{{ assets_path() }}/assets/libs/autosize/dist/autosize.min.js"></script>
 <script src="{{ assets_path() }}/assets/libs/chart.js/dist/Chart.min.js"></script>

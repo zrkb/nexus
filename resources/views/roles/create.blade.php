@@ -25,7 +25,7 @@
 				<hr>
 
 				<div class="form-group">
-					<a href="{{ resource('index') }}" class="btn btn-white mr-2">
+					<a href="{{ resource('index') }}" class="btn btn-white me-2">
 						@lang('nexus::resource.cancel-form-button')
 					</a>
 

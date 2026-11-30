@@ -1,14 +1,11 @@
 <div></div>
 {{-- <!-- Form -->
-<form class="form-inline mr-4 d-md-flex d-none">
-    <div class="input-group input-group-flush input-group-merge" data-toggle="lists"
-        data-options='{"valueNames": ["name"]}'>
+<form class="me-4 d-md-flex d-none">
+    <div class="input-group input-group-flush input-group-merge" data-list='{"valueNames": ["name"]}'>
         <!-- Input -->
-        <input type="search" class="form-control form-control-prepended dropdown-toggle search" data-toggle="dropdown" placeholder="Search" aria-label="Search">
-          <div class="input-group-prepend">
-            <div class="input-group-text">
-              <i class="fe fe-search"></i>
-            </div>
+        <input type="search" class="form-control dropdown-toggle search" data-bs-toggle="dropdown" placeholder="Search" aria-label="Search">
+          <div class="input-group-text">
+            <i class="fe fe-search"></i>
           </div>
 
         <!-- Menu -->
@@ -28,7 +25,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -54,7 +51,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -81,7 +78,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -109,7 +106,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -137,7 +134,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -165,7 +162,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">
@@ -193,7 +190,7 @@
                                 </div>
 
                             </div>
-                            <div class="col ml-n2">
+                            <div class="col ms-n2">
 
                                 <!-- Title -->
                                 <h4 class="text-body mb-1 name">

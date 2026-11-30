@@ -1,12 +1,12 @@
 <!-- Toggle -->
-{{-- <a href="#" class="navbar-user-link text-muted text-primary d-flex align-items-end" style="height: 30px;" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+{{-- <a href="#" class="navbar-user-link text-muted text-primary d-flex align-items-end" style="height: 30px;" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
     <span class="icon active">
         <i class="bx bx-bell"></i>
     </span>
     </a> --}}
 
 <!-- Menu -->
-<div class="dropdown-menu dropdown-menu-right dropdown-menu-card">
+<div class="dropdown-menu dropdown-menu-end dropdown-menu-card">
     <div class="card-header">
         <div class="row align-items-center">
             <div class="col">
@@ -43,7 +43,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -75,7 +75,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -105,7 +105,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -137,7 +137,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -167,7 +167,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -199,7 +199,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -229,7 +229,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
@@ -261,7 +261,7 @@
                         </div>
 
                     </div>
-                    <div class="col ml-n2">
+                    <div class="col ms-n2">
 
                         <!-- Content -->
                         <div class="small text-muted">
