@@ -9,11 +9,11 @@
     <div class="card-body">
 
         @modelProperty(['title' => 'Creado el'])
-            {{ $model->created_at->formatLocalized('%d de %B de %Y, %H:%M:%S') }}
+            {{ $model->created_at->locale('es')->isoFormat('DD [de] MMMM [de] YYYY, HH:mm:ss') }}
         @endmodelProperty
 
         @modelProperty(['title' => 'Última Modificación'])
-            {{ $model->updated_at->formatLocalized('%d de %B de %Y, %H:%M:%S') }}
+            {{ $model->updated_at->locale('es')->isoFormat('DD [de] MMMM [de] YYYY, HH:mm:ss') }}
         @endmodelProperty
 
         @if (method_exists($model, 'trashed'))

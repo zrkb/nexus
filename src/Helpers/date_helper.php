@@ -25,15 +25,14 @@ if (! function_exists('months_for_select')) {
 
 if (! function_exists('month_name')) {
     /**
-     * Retorna la fecha actual
+     * Retorna el nombre del mes en español
+     *
+     * @param  int|string  $month
+     * @return string
      */
     function month_name($month)
     {
-        $time = mktime(0, 0, 0, (int)$month, 1);
-        $key = date('m', $time);
-        $name =  ucfirst(strftime('%B', $time));
-
-        return $name;
+        return ucfirst(Carbon::create(2000, (int) $month, 1)->locale('es')->isoFormat('MMMM'));
     }
 }
 
