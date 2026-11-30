@@ -45,7 +45,7 @@
                             $tdClass = $field->attribute == 'id' ? 'class=tid' : ''
                         @endphp
                         <td {{ $tdClass }}>
-                            {!! html_entity_decode($field->renderForIndex($item, $resource)->render()) !!}
+                            {!! $field->renderForIndex($item, $resource)->render() !!}
                         </td>
                     @endforeach
 

@@ -2,7 +2,7 @@
 
 namespace Nexus\Fields;
 
-use Spatie\Html\Elements\A;
+use Illuminate\Support\HtmlString;
 
 class Text extends Field
 {
@@ -24,14 +24,21 @@ class Text extends Field
         ],
     ];
 
+    /**
+     * Display the value as a link to the item's edit page, struck through when trashed.
+     *
+     * @return $this
+     */
     public function linkable()
     {
-    	return $this->displayUsing(function ($item, $value) {
+        return $this->displayUsing(function ($item, $value) {
+            $text = e($value);
+
             if ($item->hasSoftDelete() && $item->trashed()) {
-                $value = "<s class=\"text-danger\">{$value}</s>";
+                $text = "<s class=\"text-danger\">{$text}</s>";
             }
 
-            return html()->a(resource('edit', $item->id))->text($value);
+            return new HtmlString('<a href="' . e(resource('edit', $item->id)) . '">' . $text . '</a>');
         });
     }
 
