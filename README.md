@@ -7,7 +7,8 @@
 ### Requirements
 
 * Composer
-* Laravel Framework 6.x/7.x/8.x
+* PHP 8.3+
+* Laravel Framework 12.x/13.x (use Nexus 1.x for Laravel 8–11)
 * Laravel Mix
 * Node.js & NPM
 
