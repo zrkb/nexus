@@ -25,7 +25,7 @@
         "highlight.js": "^11.8.0",
         "highlightjs": "9.16.2",
         "inputmask": "^5.0.8",
-        "jquery": "3.7.1",
+        "jquery": "4.1.0",
         "jquery-mask-plugin": "1.14.16",
         "list.js": "2.3.1",
         "quill": "^2.0.3",
