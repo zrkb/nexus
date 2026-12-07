@@ -42,11 +42,15 @@ class Text extends Field
         });
     }
 
+    /**
+     * Group the digits by thousands as the user types, e.g. 1.234.567.
+     *
+     * @return $this
+     */
     public function asAmount()
     {
         $this->withExtraAttributes([
-            'data-mask' => "#.##0",
-            'data-mask-reverse' => "true",
+            'data-inputmask' => "'alias': 'numeric', 'groupSeparator': '.', 'radixPoint': ',', 'digits': 0",
         ]);
 
         return $this;

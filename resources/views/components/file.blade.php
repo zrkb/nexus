@@ -39,76 +39,55 @@
 
 @push('scripts')
     <script>
-        'use strict';
+        document.querySelectorAll('.{{ $name }}-upload-box').forEach(function (box) {
+            const input     = box.querySelector('input[type="file"]');
+            const preview   = box.querySelector('.upload-preview');
+            const inputArea = box.querySelector('.upload-input');
+            const deleteBtn = box.querySelector('.delete-file');
+            const toggle    = (el, visible) => el.style.display = visible ? 'inline-block' : 'none';
 
-        ;( function( $, window, document, undefined ){
-            let isAdvancedUpload = function() {
-                let div = document.createElement('div');
-                return (('draggable' in div) || ('ondragstart' in div && 'ondrop' in div)) && 'FormData' in window && 'FileReader' in window;
-            }();
+            deleteBtn.addEventListener('click', function () {
+                inputArea.style.opacity = 1;
+                inputArea.style.height = 'auto';
+                input.value = '';
 
-            // applying the effect for every form
-            $('.{{ $name }}-upload-box').each(function(){
-                let $form        = $(this),
-                    $input       = $form.find('input[type="file"]'),
-                    $preview     = $form.find('.upload-preview'),
-                    $box         = $form.find('.upload-input'),
-                    $label       = $form.find('label'),
-                    $errorMsg    = $form.find('.upload-error span'),
-                    $restart     = $form.find('.upload-restart'),
-                    $deleteBtn   = $form.find('.delete-file'),
-                    droppedFiles = false,
-                    showPreview  = function(droppedFiles) {
-                        let reader = new FileReader();
-                        reader.onload = function(e) {
-                            $box.css('opacity', 0);
-                            $box.css('height', 0);
-                            $preview.attr('src', e.target.result).show();
-                            $deleteBtn.show();
-                            $('[type="hidden"][name="{{ $name }}-file"][value="remove"]').remove();
-                        }
-                        reader.readAsDataURL(droppedFiles[0]);
-                    };
+                toggle(preview, false);
+                preview.removeAttribute('src');
+                toggle(deleteBtn, false);
 
-                $deleteBtn.on('click', function(e) {
-                    $box.css('opacity', 1);
-                    $box.css('height', 'auto');
-                    $box.show();
-                    $input.attr('type', null).attr('type', 'file').val(null);
-                    $preview.hide().attr('src', null);
-                    $deleteBtn.hide();
-                    $form.append('<input type="hidden" name="{{ $name }}-file" value="remove">');
-                });
-
-                // automatically submit the form on file select
-                $input.on('change', function(e) {
-                    showPreview(e.target.files);
-                });
-
-                // drag&drop files if the feature is available
-                if( isAdvancedUpload ) {
-                    $form.addClass( 'has-advanced-upload' )
-                        .on( 'drag dragstart dragend dragover dragenter dragleave drop', function( e ) {
-                            // preventing the unwanted behaviours
-                            // e.preventDefault();
-                            // e.stopPropagation();
-                        })
-                        .on( 'dragover dragenter', function() {
-                            $form.addClass( 'is-dragover' );
-                        })
-                        .on( 'dragleave dragend drop', function() {
-                            $form.removeClass( 'is-dragover' );
-                        });
-                }
-
-                // Firefox focus bug fix for file input
-                $input.on('focus', function() {
-                    $input.addClass( 'has-focus' );
-                }).on('blur', function() {
-                    $input.removeClass( 'has-focus' );
-                });
+                const remove = document.createElement('input');
+                remove.type = 'hidden';
+                remove.name = '{{ $name }}-file';
+                remove.value = 'remove';
+                box.append(remove);
             });
 
-        })( jQuery, window, document );
+            input.addEventListener('change', function () {
+                if (! input.files.length) return;
+
+                const reader = new FileReader();
+
+                reader.onload = function () {
+                    inputArea.style.opacity = 0;
+                    inputArea.style.height = 0;
+                    preview.src = reader.result;
+
+                    toggle(preview, true);
+                    toggle(deleteBtn, true);
+
+                    box.querySelectorAll('[type="hidden"][name="{{ $name }}-file"][value="remove"]').forEach(el => el.remove());
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            });
+
+            box.classList.add('has-advanced-upload');
+            ['dragover', 'dragenter'].forEach(name => box.addEventListener(name, () => box.classList.add('is-dragover')));
+            ['dragleave', 'dragend', 'drop'].forEach(name => box.addEventListener(name, () => box.classList.remove('is-dragover')));
+
+            // Firefox focus bug fix for file input
+            input.addEventListener('focus', () => input.classList.add('has-focus'));
+            input.addEventListener('blur', () => input.classList.remove('has-focus'));
+        });
     </script>
 @endpush

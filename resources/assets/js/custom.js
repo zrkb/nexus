@@ -138,6 +138,44 @@ window.slugify = function(text, separator = '-') {
 }
 
 
+/**
+ * Ask for confirmation in a Bootstrap modal. Texts are inserted as plain text, not HTML.
+ */
+window.confirmModal = function({ title, message, cancelLabel, confirmLabel, onConfirm }) {
+    const el = document.createElement('div');
+
+    el.className = 'modal fade';
+    el.tabIndex = -1;
+    el.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"></h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white btn-cancel-modal" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn btn-danger btn-activity btn-loading"></button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    el.querySelector('.modal-title').textContent = title;
+    el.querySelector('.modal-body').textContent = message;
+    el.querySelector('.btn-cancel-modal').textContent = cancelLabel;
+
+    const confirmButton = el.querySelector('.btn-danger');
+    confirmButton.textContent = confirmLabel;
+    confirmButton.addEventListener('click', onConfirm);
+
+    el.addEventListener('hidden.bs.modal', () => el.remove());
+
+    document.body.append(el);
+    new bootstrap.Modal(el).show();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     /*
      |--------------------------------------------------------------------
@@ -146,11 +184,6 @@ document.addEventListener('DOMContentLoaded', function () {
      */
 
     new TableCheckboxManager;
-
-    // Currency
-    // document.querySelectorAll('body [data-mask]').forEach(function (el) {
-    //     el.mask(el.getAttribute('data-mask'), { reverse: el.getAttribute('data-mask-reverse') });
-    // });
 
     /*
      |--------------------------------------------------------------------
@@ -195,16 +228,6 @@ document.addEventListener('DOMContentLoaded', function () {
      |--------------------------------------------------------------------
      */
 
-    // Delete File
-    // $('.delete-file').on('click', function (event) {
-    //     let el = $(event.currentTarget);
-    //     let uploadBox = el.parents('.upload-box');
-    //     let filePreview = uploadBox.find('.file-preview');
-    //     let uploadBox = parent.find('.upload-box');
-    //     filePreview.remove();
-    //     uploadBox.removeClass('d-none');
-    // });
-
     // Delete Record
     document.body.addEventListener('click', function(event) {
         if (event.target.matches('.delete-record, .destructive-action') ||
@@ -226,36 +249,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const cancelButtonTitle = el.getAttribute('data-cancel-title');
             const confirmButtonTitle = el.getAttribute('data-confirm-title');
 
-            const modal = bootbox.dialog({
+            window.confirmModal({
                 title: title,
                 message: message,
-                buttons: {
-                    cancel: {
-                        label: cancelButtonTitle ?? 'Cancelar',
-                        className: 'btn-white btn-cancel-modal',
-                    },
-                    confirm: {
-                        label: confirmButtonTitle ?? 'Sí, eliminar registro',
-                        className: 'btn-danger btn-activity btn-loading',
-                        callback: function () {
-                            form.submit();
-                        }
-                    }
-                },
-                animate: true,
-                closeButton: true,
+                cancelLabel: cancelButtonTitle ?? 'Cancelar',
+                confirmLabel: confirmButtonTitle ?? 'Sí, eliminar registro',
+                onConfirm: () => form.submit(),
             });
-
-            modal.init();
         }
     });
-
-    // Input File
-    // $('.custom-file input[type="file"]').change(function(event){
-    // 	let el = $(this);
-    // 	let filename = event.target.files[0].name;
-    // 	el.parent().find('.custom-file-label').html(filename);
-    // });
 
     // feature detection for drag&drop upload
     const isAdvancedUpload = (function() {

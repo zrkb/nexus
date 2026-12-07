@@ -149,6 +149,21 @@ Edit your `resources/views/vendor/nexus/sidebar/user.blade.php` file and add the
 That's all! You may refresh your dashboard page and you'll see a new item in the sidebar, click on it and explore your new resource.
 
 
+## Upgrading to 4.0
+
+Nexus no longer ships jQuery or anything that depends on it. Republish the assets with `php artisan vendor:publish --tag=nexus-assets --force`, refresh any views you published to `resources/views/vendor/nexus`, and replace what your own code used:
+
+| Removed | Use instead |
+|---|---|
+| `$` / `jQuery` | Plain JavaScript, or load jQuery yourself |
+| DataTables | Nothing to change: `table.datatable` now gets search, sorting, CSV and print from List.js. Copy, Excel and PDF export are gone |
+| jQuery Mask (`data-mask`) | [Inputmask](https://robinherbots.github.io/Inputmask) (`data-inputmask`) |
+| Select2 | [Choices.js](https://github.com/Choices-js/Choices) (`data-choices`) |
+| bootbox | `confirmModal({ title, message, cancelLabel, confirmLabel, onConfirm })` |
+| daterangepicker, Moment.js | Nothing to change: `nexus::misc/scripts/daterangepicker` now uses flatpickr. Listen for `change` instead of `apply.daterangepicker` |
+| fancybox | No replacement |
+
+
 ## Todo
 
 * [x] Assign permissions automatically to role Developer when creating a resource

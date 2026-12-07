@@ -45,10 +45,6 @@ updates:
       # ProgressPlugin options validation added in 5.106. Pinned via package.json overrides.
       - dependency-name: webpack
         versions: [">=5.106.0"]
-      # jQuery 4 removes $.isFunction, $.isArray, $.trim and others that the bundled
-      # bootbox 5 and fancybox 3 still call.
-      - dependency-name: jquery
-        versions: [">=4.0.0"]
     groups:
       npm-minor-and-patch:
         update-types:

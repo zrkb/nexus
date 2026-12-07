@@ -24,12 +24,9 @@
         "highlight.js": "^11.12.0",
         "highlightjs": "9.16.2",
         "inputmask": "^5.0.10",
-        "jquery": "3.8.0",
-        "jquery-mask-plugin": "1.14.16",
         "list.js": "2.3.1",
         "quill": "^2.0.3",
-        "save": "2.9.0",
-        "select2": "4.2.0"
+        "save": "2.9.0"
     },
     "devDependencies": {
         "cross-env": "^10.1.0",

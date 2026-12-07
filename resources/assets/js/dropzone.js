@@ -1,142 +1,133 @@
 Dropzone.autoDiscover = false;
 
-jQuery(document).ready(function() {
+document.addEventListener('DOMContentLoaded', function() {
     //
     // Variables
     //
-    var toggle = document.querySelectorAll('[data-toggle="dropzone-custom"]');
+    const toggles = document.querySelectorAll('[data-toggle="dropzone-custom"]');
     window.uploadedDocumentMap = {};
 
     //
     // Functions
     //
     function init(el) {
-        var parentForm = $(el);
+        const form = el.closest('form');
+        const message = el.querySelector('.dz-message');
+        const template = document.querySelector('#dz-template-' + el.dataset.inputName);
+        const preview = el.querySelector('.dz-preview');
 
         const elementOptions = el.dataset.options ? JSON.parse(el.dataset.options) : {};
 
+        function addInput(target, value) {
+            const input = document.createElement('input');
+
+            input.type = 'hidden';
+            input.name = el.dataset.inputName;
+            input.dataset.target = target;
+            input.value = value;
+
+            form?.append(input);
+        }
+
+        function toggleProgress(visible) {
+            el.querySelectorAll('.progress-container').forEach(container => {
+                container.style.display = visible ? 'block' : 'none';
+            });
+
+            el.querySelectorAll('.progress').forEach(progress => {
+                progress.style.display = visible ? 'flex' : 'none';
+            });
+        }
+
         const defaultOptions = {
-            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content },
             maxFilesize: 20, // MB
-            // thumbnailWidth: 500,
-            // thumbnailHeight: 1000,
-            // resizeQuality: 1.0,
-            // thumbnailMethod: 'contain',
-            // maxThumbnailFilesize: 20,
-            uploadprogress: function(file, progress, bytesSent) {
-                if (file.previewElement) {
-                    const parent = $(file.previewElement).parents(".dropzone.dropzone-single");
-                    const parentElement = parent.get(0);
+            uploadprogress: function(file, progress) {
+                toggleProgress(true);
 
-                    const container = parentElement.querySelector('.progress-container');
-                    container.style.display = "block";
-
-                    const progressParent = parentElement.querySelector('.progress');
-                    progressParent.style.display = "flex";
-
-                    const progressElement = parentElement.querySelector("[data-dz-uploadprogress]");
-                    progressElement.style.display = "block";
-                    progressElement.style.width = Math.floor(progress) + "%";
-                }
+                el.querySelectorAll('[data-dz-uploadprogress]').forEach(bar => {
+                    bar.style.width = Math.floor(progress) + '%';
+                });
             },
-            previewTemplate: document.querySelector('#dz-template-' + el.dataset.inputName)?.innerHTML,
-            previewsContainer: el.querySelector('.dz-preview-list'),
+            previewTemplate: (template ?? preview).innerHTML,
+            previewsContainer: el.querySelector('.dz-preview-list') ?? preview,
             init: function() {
                 const dz = this;
 
-                dz.on('addedfile', function(file) {
-                    el.querySelector('.dz-message').style.display = 'none';
+                dz.on('addedfile', function() {
+                    message.style.display = 'none';
                 });
 
-                dz.on('sending', function(file, xhr, formData){
-                    formData.append('path', $(el).data('image-path'));
+                dz.on('sending', function(file, xhr, formData) {
+                    formData.append('path', el.dataset.imagePath);
                 });
 
-                dz.on("error", function(file, message) {
-                    alert(message);
+                dz.on('error', function(file, error) {
+                    alert(error.message ?? error);
                     dz.removeFile(file);
                 });
 
-                dz.on("complete", function(file) {
-                    // setTimeout(() => {
-                        const parent = $(file.previewElement).parents(".dropzone.dropzone-single");
-                        const parentElement = parent.get(0);
-                        const container = parentElement.querySelector('.progress-container');
-                        if (container) container.style.display = "none";
-                    // }, 500);
+                dz.on('complete', function() {
+                    toggleProgress(false);
                 });
             },
-            success: function (file, response) {
-                parentForm.parents('form').append('<input type="hidden" name="' + $(el).data('input-name') + '" data-target="' + file.name + '" value="' + response.name + '">');
-                uploadedDocumentMap[file.name] = response.name;
+            success: function(file, response) {
+                addInput(file.name, response.name);
+                window.uploadedDocumentMap[file.name] = response.name;
+
                 if (file.previewElement) {
-                    var removeImageButton = file.previewElement.querySelector("[data-dz-remove]");
-                    removeImageButton.style.display = 'block';
-                   file.previewElement.classList.add("dz-success");
+                    file.previewElement.querySelector('[data-dz-remove]').style.display = 'block';
+                    file.previewElement.classList.add('dz-success');
                 }
 
-                el.querySelector('.dz-message').style.display = 'none';
+                message.style.display = 'none';
             },
-            removedfile: function (file) {
-                if (file.previewElement != null && file.previewElement.parentNode != null) {
-                    file.previewElement.parentNode.removeChild(file.previewElement);
-                }
+            removedfile: function(file) {
+                file.previewElement?.remove();
 
-                // $(el).removeClass('dz-max-files-reached');
-                $(el).find('.progress-container').hide();
-                el.querySelector('.dz-message').style.display = 'flex';
+                toggleProgress(false);
+                message.style.display = 'flex';
 
-                var name = '';
+                const name = file.file_name ?? window.uploadedDocumentMap[file.name];
 
-                if (typeof file.file_name !== 'undefined') {
-                    name = file.file_name
-                } else {
-                    name = uploadedDocumentMap[file.name]
-                }
-
-                $('input:hidden[data-target="' + file.name + '"][value="' + name + '"]').remove()
+                form?.querySelectorAll('input[type="hidden"][data-target]').forEach(input => {
+                    if (input.dataset.target === file.name && input.value === String(name)) {
+                        input.remove();
+                    }
+                });
 
                 return this._updateMaxFilesReachedClass();
             },
-        }
+        };
 
-        var options = Object.assign(elementOptions, defaultOptions);
+        const options = Object.assign(elementOptions, defaultOptions);
+
+        // The preview markup doubles as the template, so clear it before Dropzone fills it
+        if (!template) preview.innerHTML = '';
+
+        toggleProgress(false);
 
         // Init dropzone
-        let myDropzone = new Dropzone(el, options);
-        let image = $(el).data('image');
-        let filename = $(el).data('filename');
-
-        // Clear preview
-        // el.querySelector('.dz-preview').innerHTML = '';
+        const dropzone = new Dropzone(el, options);
+        const { image, filename = image } = el.dataset;
 
         if (image) {
-            // Create the mock file:
+            // Show the current image as if it had just been uploaded
             const mockFile = { name: image, size: 1, accepted: true };
 
-            // Call the default addedfile event handler
-            myDropzone.emit("addedfile", mockFile);
+            dropzone.emit('addedfile', mockFile);
+            dropzone.emit('thumbnail', mockFile, el.dataset.storageUrl + image);
+            dropzone.emit('complete', mockFile);
 
-            // And optionally show the thumbnail of the file:
-            myDropzone.emit("thumbnail", mockFile, $(el).data('storage-url') + image);
-
-            // Make sure that there is no progress bar, etc...
-            myDropzone.emit("complete", mockFile);
-
-            parentForm.parents('form').append('<input type="hidden" name="' + $(el).data('input-name') + '" data-target="' + image + '" value="' + filename + '">');
-
+            addInput(image, filename);
             window.uploadedDocumentMap[image] = filename;
 
-            $(el).addClass('dz-max-files-reached');
+            el.classList.add('dz-max-files-reached');
         }
     }
 
     //
     // Events
     //
-    if (typeof Dropzone !== 'undefined' && toggle) {
-        [].forEach.call(toggle, function(el) {
-            init(el);
-        });
-    }
+    toggles.forEach(init);
 });
