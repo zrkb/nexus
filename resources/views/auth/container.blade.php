@@ -9,7 +9,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card-wrapper">
-                        @include('nexus::layouts/errors')
+                        @include('nexus::layouts/messages')
                     </div>
                 </div>
             </div>
