@@ -9,8 +9,6 @@
 * Composer
 * PHP 8.3+
 * Laravel Framework 12.x/13.x (use Nexus 1.x for Laravel 8–11)
-* Laravel Mix
-* Node.js & NPM
 
 ### Installing Nexus
 

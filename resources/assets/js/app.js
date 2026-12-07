@@ -1,3 +1,6 @@
+// Styles
+import '../scss/app.scss';
+
 // Vendor
 // Bootstrap is imported in ./bootstrap
 

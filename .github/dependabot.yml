@@ -27,7 +27,7 @@ updates:
           - minor
           - patch
 
-  # Front-end build chain (laravel-mix 6 / webpack 5)
+  # Front-end build chain (Vite)
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -39,12 +39,6 @@ updates:
     labels:
       - dependencies
       - npm
-    ignore:
-      # laravel-mix 6 breaks on webpack >= 5.106: its BuildOutputPlugin requires
-      # webpack/lib/SizeFormatHelpers (removed in 5.107) and webpackbar 5 fails the
-      # ProgressPlugin options validation added in 5.106. Pinned via package.json overrides.
-      - dependency-name: webpack
-        versions: [">=5.106.0"]
     groups:
       npm-minor-and-patch:
         update-types:
