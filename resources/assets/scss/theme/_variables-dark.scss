@@ -260,6 +260,12 @@ $auth-bg-dark: $body-bg-dark !default;
 $avatar-title-bg-dark: var(--#{$prefix}gray-600-dark) !default;
 
 
+// Accordion
+
+$accordion-icon-color-dark: round-channels(tint-color($primary, 40%)) !default;
+$accordion-icon-active-color-dark: $accordion-icon-color-dark !default;
+
+
 // Comment
 
 $comment-body-bg-dark: var(--#{$prefix}gray-700-dark) !default;
