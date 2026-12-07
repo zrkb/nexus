@@ -493,6 +493,14 @@ $accordion-button-active-color: var(--#{$prefix}body-color) !default;
 
 $accordion-icon-width: .75rem !default;
 
+// Newer Sass prints mixed colors as rgb(x%, y%, z%), and escape-svg() leaves those "%"
+// unescaped in the icons' data URIs, so round the channels to get a hex color back.
+@function round-channels($color) {
+  @return rgb(round(red($color)), round(green($color)), round(blue($color)));
+}
+
+$accordion-icon-active-color: round-channels(shade-color($primary, 60%)) !default;
+
 
 // Tooltips
 
