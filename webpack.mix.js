@@ -44,6 +44,8 @@ mix
     // Copy
     .copy('resources/assets/css', 'public/assets/css')
     .copy('resources/assets/libs', 'public/assets/libs')
+    // From npm rather than resources/assets/libs, so Dependabot reports its vulnerabilities
+    .copy('node_modules/jquery/dist/jquery.min.js', 'public/assets/libs/jquery/dist/jquery.min.js')
     .copy('resources/assets/img', 'public/assets/img')
 
     // App
