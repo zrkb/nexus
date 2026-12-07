@@ -10,9 +10,17 @@ updates:
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 10
+    # nexus is a library: add new majors to the allowed range instead of replacing it,
+    # which would drop the older versions (and PHP 8.3) that host apps still run.
+    versioning-strategy: widen
     labels:
       - dependencies
       - composer
+    ignore:
+      # activitylog 5 needs PHP 8.4 and a schema migration in every host app, and moves
+      # the LogsActivity and LogOptions classes that ResourceModel uses.
+      - dependency-name: spatie/laravel-activitylog
+        versions: [">=5.0.0"]
     groups:
       composer-minor-and-patch:
         update-types:
