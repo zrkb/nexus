@@ -43,6 +43,9 @@ class RolesController extends BaseController
         $creationRules = $this->creationRules();
         $this->validate($request, $creationRules);
 
+        $this->ensureCanManageRole($request->name);
+        $this->ensureCanGrantPermissions($this->requestedPermissions($request, $request->guard_name));
+
         // Remove unexistent data from rules
         $data = array_intersect_key($request->all(), $creationRules);
 
@@ -61,6 +64,8 @@ class RolesController extends BaseController
     public function edit($id)
     {
         $role = Role::find($id);
+        $this->ensureCanManageRole($role->name);
+
         $permissions = Permission::groupedByRoutes();
 
         return view('nexus::roles/edit', compact('role', 'permissions'));
@@ -69,9 +74,13 @@ class RolesController extends BaseController
     public function update(Request $request, $id)
     {
         $role = Role::find($id);
+        $this->ensureCanManageRole($role->name);
 
         $updateRules = $this->updateRules($role->id);
         $this->validate($request, $updateRules);
+
+        $this->ensureCanManageRole($request->name);
+        $this->ensureCanGrantPermissions($this->requestedPermissions($request, $role->guard_name), $role->permissions);
 
         // Remove unexistent data from rules
         $data = array_intersect_key($request->all(), $updateRules);
@@ -103,6 +112,8 @@ class RolesController extends BaseController
 
     public function destroy(Role $role)
     {
+        $this->ensureCanManageRole($role->name);
+
         if ($role->delete()) {
             session()->flash('success', 'El registro se ha eliminado exitosamente de la Base de Datos');
         } else {

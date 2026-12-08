@@ -11,7 +11,10 @@ use Nexus\Traits\PermissionModerator;
 class AdminController extends BaseController
 {
     use PermissionModerator;
-    use HasResource;
+    use HasResource {
+        destroy as protected destroyAdmin;
+        restore as protected restoreAdmin;
+    }
 
     protected $resource = '\Nexus\Resources\Admin';
 
@@ -41,6 +44,9 @@ class AdminController extends BaseController
         $creationRules = $this->creationRules();
         $this->validate($request, $creationRules);
 
+        $this->ensureCanGrantRoles($this->requestedRoles($request));
+        $this->ensureCanGrantPermissions($this->requestedPermissions($request));
+
         // Encrypt password
         $request->merge(['password' => bcrypt($request->password)]);
 
@@ -65,6 +71,8 @@ class AdminController extends BaseController
     public function edit($id)
     {
         $admin = config('nexus.models.admin')::withTrashed()->find($id);
+        $this->ensureCanManageAdmin($admin);
+
         $roles = Role::all();
 
         return view('nexus::admins/edit', compact('admin', 'roles'));
@@ -73,9 +81,13 @@ class AdminController extends BaseController
     public function update(Request $request, $id)
     {
         $admin = config('nexus.models.admin')::withTrashed()->find($id);
+        $this->ensureCanManageAdmin($admin);
 
         $updateRules = $this->updateRules($admin->id);
         $this->validate($request, $updateRules);
+
+        $this->ensureCanGrantRoles($this->requestedRoles($request), $admin->roles);
+        $this->ensureCanGrantPermissions($this->requestedPermissions($request), $admin->permissions);
 
         // Encrypt password
         if ($request->password) {
@@ -98,6 +110,32 @@ class AdminController extends BaseController
         }
 
         return redirect(resource('show', $id));
+    }
+
+    /**
+     * Disable the admin, or delete it if it's already disabled.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy($id)
+    {
+        $this->ensureCanManageAdmin(config('nexus.models.admin')::withTrashed()->findOrFail($id));
+
+        return $this->destroyAdmin($id);
+    }
+
+    /**
+     * Restore a disabled admin.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function restore($id)
+    {
+        $this->ensureCanManageAdmin(config('nexus.models.admin')::withTrashed()->findOrFail($id));
+
+        return $this->restoreAdmin($id);
     }
 
     private function creationRules() : array
