@@ -22,6 +22,6 @@ class AuthorityException extends AuthorizationException
             ], 403);
         }
 
-        return view('nexus::errors/unauthorized');
+        return response()->view('nexus::errors/unauthorized', [], 403);
     }
 }
