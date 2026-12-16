@@ -33,6 +33,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Global Search
+    |--------------------------------------------------------------------------
+    |
+    | Resources that the search bar of the top bar looks in, in the order their
+    | results are shown. Each admin only finds the ones they have permission to
+    | view. Without resources there is no search bar.
+    |
+    | Example: [\App\Resources\Order::class, \App\Resources\User::class]
+    |
+    */
+    'global_search' => [],
+
+    /*
+    |--------------------------------------------------------------------------
     | Theme Configuration
     |--------------------------------------------------------------------------
     |

@@ -24,6 +24,9 @@ Route::group([
     Route::group([
         'namespace' => '\Nexus\\Http\\Controllers'
     ], function () {
+        // Search bar
+        Route::get('search', 'SearchController@index')->name('nexus.search');
+
         // Activity Log
         Route::get('activities', 'ActivitiesController@index')->name('activities.index');
 

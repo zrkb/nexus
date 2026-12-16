@@ -58,6 +58,7 @@ yarn-error.log
 
 # Misc
 phpunit.phar
+.phpunit.result.cache
 composer.phar
 composer.lock
 *.project

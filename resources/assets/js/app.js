@@ -20,6 +20,7 @@ import './map';
 import './navbar-collapse';
 // import './navbar-dropdown';
 import './popover';
+import './search';
 import './table';
 import './tags';
 import './tooltip';

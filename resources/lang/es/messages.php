@@ -10,6 +10,10 @@ return [
     'sidebar-group-general-title' => 'General',
     'sidebar-group-general-item-welcome' => 'Bienvenido',
 
+    'search-placeholder' => 'Buscar',
+    'search-empty' => 'Sin resultados',
+    'search-error' => 'No se pudo buscar. Intentá de nuevo.',
+
     'profile-menu-item-admins' => 'Administradores',
     'profile-menu-item-roles' => 'Roles',
     'profile-menu-item-permissions' => 'Permisos',

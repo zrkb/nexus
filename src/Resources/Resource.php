@@ -43,6 +43,28 @@ abstract class Resource
     public $viewForForm = 'nexus::resources/form';
 
     /**
+     * The columns that should be searched. A dot reaches a relationship: "artist.name".
+     *
+     * @var array
+     */
+    public static $search = [];
+
+    /**
+     * The most results of this resource that the search bar shows.
+     *
+     * @var int
+     */
+    public static $searchLimit = 5;
+
+    /**
+     * Search with Laravel Scout instead of in the columns of $search. The model
+     * must use Scout's Searchable trait. If Scout is off or fails, the database answers.
+     *
+     * @var bool
+     */
+    public static $searchWithScout = false;
+
+    /**
      * Create a new resource instance.
      *
      * @param  \Illuminate\Database\Eloquent\Model  $resource
@@ -101,6 +123,49 @@ abstract class Resource
     public function subtitle()
     {
         //
+    }
+
+    /**
+     * Get the URL of the image shown next to the search result.
+     *
+     * @return string|null
+     */
+    public function image()
+    {
+        //
+    }
+
+    /**
+     * Get the page that the search result opens.
+     *
+     * @return string
+     */
+    public function url()
+    {
+        return route(static::uriKey() . '.show', $this->model()->getKey());
+    }
+
+    /**
+     * Adjust the query that gets the search results, with or without Scout:
+     * scopes, relationships to load, and order.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return void
+     */
+    public static function searchQuery($query)
+    {
+        //
+    }
+
+    /**
+     * Adjust the Scout query, to add filters.
+     *
+     * @param  \Laravel\Scout\Builder  $query
+     * @return \Laravel\Scout\Builder
+     */
+    public static function scoutQuery($query)
+    {
+        return $query;
     }
 
     /**

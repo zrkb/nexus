@@ -147,6 +147,82 @@ Edit your `resources/views/vendor/nexus/sidebar/user.blade.php` file and add the
 That's all! You may refresh your dashboard page and you'll see a new item in the sidebar, click on it and explore your new resource.
 
 
+### Search bar
+
+The top bar has a search of every resource you list in `config/nexus.php`, in the order the results are shown:
+
+```php
+'global_search' => [
+    \App\Resources\Order::class,
+    \App\Resources\Bookmark::class,
+],
+```
+
+Each admin only finds what they have permission to view (`view_bookmarks`). Without resources there is no search bar. `Ctrl`/`⌘` + `K` focuses it.
+
+Each resource says how it's searched and shown:
+
+```php
+class Bookmark extends Resource
+{
+    public static $model = \App\Models\Bookmark::class;
+
+    public static $title = 'name';
+
+    // Columns. A dot reaches a relationship
+    public static $search = ['id', 'name', 'author.name'];
+
+    // All of these are optional
+    public static $searchLimit = 5;
+
+    public function subtitle()
+    {
+        return $this->model()->author?->name;
+    }
+
+    public function image()
+    {
+        return $this->model()->cover_url;
+    }
+
+    // The "show" page by default
+    public function url()
+    {
+        return route('bookmarks.edit', $this->model()->getKey());
+    }
+
+    // Scopes, relationships to load, and order
+    public static function searchQuery($query)
+    {
+        $query->with('author')->latest();
+    }
+}
+```
+
+A record is found when it has every word, each in any of the columns. Numeric ids match whole, and UUIDs by how they start or end. Deleted records are never found.
+
+#### With Laravel Scout
+
+If the model uses Scout's `Searchable` trait, the resource can search with it. When Scout is off (`SCOUT_DRIVER=null`) or fails, the columns of `$search` are searched instead:
+
+```php
+public static $searchWithScout = true;
+
+// Optional filters
+public static function scoutQuery($query)
+{
+    return $query->where('type', 'bookmark');
+}
+```
+
+It's off by default because an index made for customers can leave out records that admins need.
+
+
+## Upgrading to 4.2
+
+To get the search bar, republish the assets with `php artisan vendor:publish --tag=nexus-assets --force` and add `global_search` to your `config/nexus.php`. If you published `layouts/nav-start` or `layouts/nav`, refresh them.
+
+
 ## Upgrading to 4.0
 
 Nexus no longer ships jQuery or anything that depends on it. Republish the assets with `php artisan vendor:publish --tag=nexus-assets --force`, refresh any views you published to `resources/views/vendor/nexus`, and replace what your own code used:
@@ -172,6 +248,14 @@ Nexus no longer ships jQuery or anything that depends on it. Republish the asset
 * [ ] Conditionals for stubs files (Case: not all models will use SoftDelete feature)
 * [ ] Analyze Scaffold vs Runtime Gen
 * [ ] Separate blog as a package
+
+
+## Tests
+
+```bash
+$ composer install
+$ vendor/bin/phpunit
+```
 
 
 ## Security
