@@ -16,7 +16,18 @@ class Select extends Field
      *
      * @var array
      */
-	protected $options;
+    protected $options = [];
+
+    /**
+     * The meta data for the element.
+     *
+     * @var array
+     */
+    public $meta = [
+        'extraAttributes' => [
+            'class' => 'form-control',
+        ],
+    ];
 
     /**
      * Set the options for the select menu.

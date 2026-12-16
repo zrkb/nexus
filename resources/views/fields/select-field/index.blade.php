@@ -1,1 +1,1 @@
-{{ $item->parent->name }}
+{{ $field->options()[$value ?? ''] ?? $value }}

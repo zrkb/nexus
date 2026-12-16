@@ -7,6 +7,7 @@ use Nexus\Fields\BelongsTo;
 use Nexus\Fields\Boolean;
 use Nexus\Fields\Field;
 use Nexus\Fields\ID;
+use Nexus\Fields\Select;
 use Nexus\Fields\Text;
 use Nexus\Fields\Textarea;
 use Nexus\Tests\Fixtures\Category;
@@ -66,6 +67,8 @@ class FieldsTest extends TestCase
             'Text with a callback' => [fn () => Text::make('Título', 'title')->displayUsing(fn ($item, $value) => "«{$value}»")],
             'Textarea' => [fn () => Textarea::make('Texto', 'body')],
             'Boolean' => [fn () => Boolean::make('Pública', 'is_public')],
+            'Select' => [fn () => Select::make('Color', 'color')->withOptions(['red' => 'Rojo', self::EVIL => self::EVIL])],
+            'Select without options' => [fn () => Select::make('Color', 'color')],
             'BelongsTo' => [fn () => BelongsTo::make('Categoría', 'category_id', Resources\Category::class)],
         ];
     }
@@ -97,6 +100,28 @@ class FieldsTest extends TestCase
 
         $note->delete();
         $this->assertStringContainsString('<s class="text-danger">Uno</s>', $this->render($field, $note)['index']);
+    }
+
+    #[Test]
+    public function a_select_shows_the_name_of_the_current_option_and_marks_it_in_the_form(): void
+    {
+        $field = Select::make('Color', 'color')->withOptions(['red' => 'Rojo', 'blue' => 'Azul']);
+        $html = $this->render($field, Note::create(['title' => 'Uno', 'color' => 'blue']));
+
+        $this->assertSame('Azul', trim($html['index']));
+        $this->assertSame('Azul', trim($html['show']));
+        $this->assertStringContainsString('<select class="form-control"', $html['form']);
+        $this->assertStringContainsString('<option value="red">Rojo</option>', $html['form']);
+        $this->assertStringContainsString('<option value="blue" selected="selected">Azul</option>', $html['form']);
+    }
+
+    #[Test]
+    public function a_select_shows_values_that_are_no_longer_an_option_and_nothing_without_a_value(): void
+    {
+        $field = Select::make('Color', 'color')->withOptions(['red' => 'Rojo']);
+
+        $this->assertSame('green', trim($this->render($field, Note::create(['title' => 'Uno', 'color' => 'green']))['index']));
+        $this->assertSame('', trim($this->render($field, Note::create(['title' => 'Dos']))['index']));
     }
 
     #[Test]
