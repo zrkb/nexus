@@ -25,9 +25,15 @@ class AdminController extends BaseController
         return view('nexus::admins/index', compact('admins'));
     }
 
+    /**
+     * Show an admin.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Contracts\View\View
+     */
     public function show($id)
     {
-        $admin = config('nexus.models.admin')::withTrashed()->find($id);
+        $admin = config('nexus.models.admin')::withTrashed()->findOrFail($id);
 
         return view('nexus::admins/show', compact('admin'));
     }
@@ -68,9 +74,15 @@ class AdminController extends BaseController
         return redirect(resource('index'));
     }
 
+    /**
+     * Show the form to edit an admin.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Contracts\View\View
+     */
     public function edit($id)
     {
-        $admin = config('nexus.models.admin')::withTrashed()->find($id);
+        $admin = config('nexus.models.admin')::withTrashed()->findOrFail($id);
         $this->ensureCanManageAdmin($admin);
 
         $roles = Role::all();
@@ -78,9 +90,16 @@ class AdminController extends BaseController
         return view('nexus::admins/edit', compact('admin', 'roles'));
     }
 
+    /**
+     * Update an admin.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int|string  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, $id)
     {
-        $admin = config('nexus.models.admin')::withTrashed()->find($id);
+        $admin = config('nexus.models.admin')::withTrashed()->findOrFail($id);
         $this->ensureCanManageAdmin($admin);
 
         $updateRules = $this->updateRules($admin->id);

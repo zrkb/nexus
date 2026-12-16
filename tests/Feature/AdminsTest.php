@@ -177,4 +177,30 @@ class AdminsTest extends TestCase
 
         $this->get(route('activities.index'))->assertOk()->assertSee('Ana Admin')->assertSee('created')->assertSee(Admin::class);
     }
+
+    #[Test]
+    public function the_activity_page_opens_with_an_empty_log(): void
+    {
+        $this->actingAsAdmin('view_activities');
+
+        $this->get(route('activities.index'))->assertOk()->assertSee('No se encontraron resultados')->assertDontSee('Añadir');
+    }
+
+    #[Test]
+    public function what_does_not_exist_is_not_found(): void
+    {
+        $this->actingAsDeveloper(...array_merge(...array_map(
+            fn (string $resource) => ["view_{$resource}", "edit_{$resource}", "delete_{$resource}"],
+            ['admins', 'roles', 'permissions'],
+        )));
+
+        foreach (['admins', 'roles', 'permissions'] as $resource) {
+            $this->get(route("{$resource}.show", 999))->assertNotFound();
+            $this->get(route("{$resource}.edit", 999))->assertNotFound();
+            $this->put(route("{$resource}.update", 999), $this->form(['name' => 'x']))->assertNotFound();
+            $this->delete(route("{$resource}.destroy", 999))->assertNotFound();
+        }
+
+        $this->post(route('admins.restore', 999))->assertNotFound();
+    }
 }

@@ -61,20 +61,36 @@ trait HasResource
         return $model;
     }
 
+    /**
+     * Find the record, also when it's disabled.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Database\Eloquent\Model
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     */
     public function getModelInstance($id)
     {
         $model = $this->getModel();
 
         if ((new $model)->hasSoftDelete()) {
-            return $model::withTrashed()->find($id);
+            return $model::withTrashed()->findOrFail($id);
         }
 
-        return $model::find($id);
+        return $model::findOrFail($id);
     }
 
+    /**
+     * Restore a disabled record.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Http\RedirectResponse
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     */
     public function restore($id)
     {
-        $instance = $this->getModel()::withTrashed()->find($id);
+        $instance = $this->getModel()::withTrashed()->findOrFail($id);
 
         if ($instance->restore()) {
             session()->flash('info', 'El registro ha sido restaurado exitosamente.');

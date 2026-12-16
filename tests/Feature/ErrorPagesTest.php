@@ -21,10 +21,11 @@ class ErrorPagesTest extends TestCase
 
     #[Test]
     #[DataProvider('codes')]
-    public function each_error_has_its_page_in_the_panel(int $code): void
+    public function each_error_has_its_page_for_guests_and_in_the_panel(int $code): void
     {
         $data = ['exception' => new HttpException($code)];
 
+        $this->assertStringContainsString('<h1', view("nexus::errors/{$code}", $data)->render());
 
         $this->actingAsAdmin();
         $this->assertStringContainsString('<h1', view("nexus::errors/{$code}", $data)->render());

@@ -75,9 +75,7 @@
 				</div>
 				{{-- END table-responsive --}}
 			@else
-				@include('nexus::layouts/empty', [
-					'route' => resource('create'),
-				])
+				@include('nexus::layouts/empty')
 			@endif
 		</div>
 		<!-- END card -->

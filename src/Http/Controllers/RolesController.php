@@ -23,9 +23,15 @@ class RolesController extends BaseController
         return view('nexus::roles/index', compact('roles'));
     }
 
+    /**
+     * Show a role.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Contracts\View\View
+     */
     public function show($id)
     {
-        $role = Role::find($id);
+        $role = Role::findOrFail($id);
         $permissions = Permission::groupedByRoutes();
 
         return view('nexus::roles/show', compact('role', 'permissions'));
@@ -61,9 +67,15 @@ class RolesController extends BaseController
         return redirect(resource('index'));
     }
 
+    /**
+     * Show the form to edit a role.
+     *
+     * @param  int|string  $id
+     * @return \Illuminate\Contracts\View\View
+     */
     public function edit($id)
     {
-        $role = Role::find($id);
+        $role = Role::findOrFail($id);
         $this->ensureCanManageRole($role->name);
 
         $permissions = Permission::groupedByRoutes();
@@ -71,9 +83,16 @@ class RolesController extends BaseController
         return view('nexus::roles/edit', compact('role', 'permissions'));
     }
 
+    /**
+     * Update a role.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int|string  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, $id)
     {
-        $role = Role::find($id);
+        $role = Role::findOrFail($id);
         $this->ensureCanManageRole($role->name);
 
         $updateRules = $this->updateRules($role->id);

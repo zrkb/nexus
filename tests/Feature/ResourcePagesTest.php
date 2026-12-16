@@ -142,5 +142,8 @@ class ResourcePagesTest extends TestCase
         $this->get(route('notes.show', 999))->assertNotFound();
         $this->get(route('notes.edit', 999))->assertNotFound();
         $this->put(route('notes.update', 999), ['title' => 'Uno'])->assertNotFound();
+        $this->delete(route('notes.destroy', 999))->assertNotFound();
+        $this->post(route('notes.restore', 999))->assertNotFound();
+        $this->delete(route('categories.destroy', 999))->assertNotFound();
     }
 }

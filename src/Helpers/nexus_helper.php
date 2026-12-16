@@ -67,9 +67,9 @@ if (! function_exists('admin')) {
     /**
      * Returns auth admin.
      *
-     * @return \Nexus\Models\Admin
+     * @return \Nexus\Models\Admin|null
      */
-    function admin(): \Nexus\Models\Admin
+    function admin(): ?\Nexus\Models\Admin
     {
         return auth()->guard('admin')->user();
     }
