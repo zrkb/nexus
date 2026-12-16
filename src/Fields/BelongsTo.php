@@ -34,6 +34,13 @@ class BelongsTo extends Select
      */
     public $resourceName;
 
+    /**
+     * The attribute with the ID of the related record.
+     *
+     * @var string
+     */
+    public $belongsToRelationship;
+
 	public $relationField;
 
 	public $isNullable = false;
