@@ -15,10 +15,10 @@
         "autosize": "^6.0.1",
         "bootstrap": "5.3.9",
         "boxicons": "^2.1.4",
-        "chart.js": "4.6.2",
+        "chart.js": "4.6.3",
         "choices.js": "^11.2.4",
         "flatpickr": "^4.6.13",
-        "highlight.js": "^11.12.0",
+        "highlight.js": "^11.13.0",
         "highlightjs": "9.16.2",
         "inputmask": "^5.0.10",
         "list.js": "2.3.1",
@@ -27,6 +27,6 @@
     },
     "devDependencies": {
         "sass": "^1.108.2",
-        "vite": "^8.4.1"
+        "vite": "^8.4.4"
     }
 }
